@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   Menu, X, Phone, Mail, MapPin, Clock, ArrowRight, Check, LogIn, LayoutDashboard, User,
-  Scale, Briefcase, ClipboardList, FileSignature, HardHat, ShieldCheck, Handshake, Lightbulb,
+  Scale, Briefcase, ClipboardList, FileSignature, HardHat, ShieldCheck, Handshake, Lightbulb, BadgeCheck,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -342,15 +342,21 @@ export default function AlFarsiLawOffice() {
                 {[
                   { icon: User, title: t('contact.gmTitle'), body: <p className="text-white text-lg">{t('contact.gmName')}</p> },
                   { icon: Phone, title: t('contact.phoneTitle'), body: (
-                    <a href="https://wa.me/966590164400" target="_blank" rel="noopener noreferrer" className="text-white hover:text-gold-300 text-lg block" dir="ltr">
-                      0590164400
-                    </a>
+                    <div className="space-y-0.5">
+                      <a href="https://wa.me/966590164400" target="_blank" rel="noopener noreferrer" className="text-white hover:text-gold-300 text-lg block" dir="ltr">
+                        0590164400
+                      </a>
+                      <a href="tel:+966126069977" className="text-white hover:text-gold-300 text-lg block" dir="ltr">012 606 9977</a>
+                      <a href="tel:+966126068606" className="text-white hover:text-gold-300 text-lg block" dir="ltr">012 606 8606</a>
+                    </div>
                   ) },
                   { icon: Mail, title: t('contact.emailTitle'), body: (
-                    <a href="mailto:mr.alwzzan@gmail.com" className="text-white hover:text-gold-300 text-lg">
-                      mr.alwzzan@gmail.com
-                    </a>
+                    <div className="space-y-0.5">
+                      <a href="mailto:info@sfm.com.sa" className="text-white hover:text-gold-300 text-lg block">info@sfm.com.sa</a>
+                      <a href="mailto:mr.alwzzan@gmail.com" className="text-white hover:text-gold-300 text-lg block">mr.alwzzan@gmail.com</a>
+                    </div>
                   ) },
+                  { icon: BadgeCheck, title: t('contact.licenseTitle'), body: <p className="text-white text-lg" dir="ltr">32/408</p> },
                   { icon: MapPin, title: t('contact.addrTitle'), body: (
                     <>
                       <p className="text-white">{t('contact.addr1')}</p>
@@ -496,7 +502,10 @@ export default function AlFarsiLawOffice() {
               <h4 className="text-gold-400 font-bold mb-4">{t('footer.quickContact')}</h4>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center gap-2"><Phone size={14} className="text-gold-400" /><span dir="ltr">0590164400</span> {t('footer.office')}</li>
+                <li className="flex items-center gap-2"><Phone size={14} className="text-gold-400" /><a href="tel:+966126069977" className="hover:text-white transition"><span dir="ltr">012 606 9977</span></a> {t('footer.landline')}</li>
+                <li className="flex items-center gap-2"><Phone size={14} className="text-gold-400" /><a href="tel:+966126068606" className="hover:text-white transition"><span dir="ltr">012 606 8606</span></a> {t('footer.landline')}</li>
                 <li className="flex items-center gap-2"><Phone size={14} className="text-gold-400" /><a href="https://wa.me/966551055959" target="_blank" rel="noopener noreferrer" className="hover:text-white transition"><span dir="ltr">0551055959</span> {t('footer.whatsapp')}</a></li>
+                <li className="flex items-center gap-2"><Mail size={14} className="text-gold-400" /><a href="mailto:info@sfm.com.sa" className="hover:text-white transition">info@sfm.com.sa</a></li>
                 <li className="flex items-center gap-2"><Mail size={14} className="text-gold-400" /><a href="mailto:mr.alwzzan@gmail.com" className="hover:text-white transition">mr.alwzzan@gmail.com</a></li>
                 <li>{t('footer.addr')}</li>
                 <li>{t('footer.hours')}</li>
@@ -506,6 +515,7 @@ export default function AlFarsiLawOffice() {
 
           <div className="border-t border-white/15 pt-8 text-center text-sm">
             <p>{t('footer.copyright')}</p>
+            <p className="mt-2 text-gold-400">{t('footer.license')}</p>
             <p className="mt-2 text-brand-200">{t('footer.built')}</p>
           </div>
         </div>

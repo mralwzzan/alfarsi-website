@@ -100,6 +100,7 @@ export const translations = {
       gmName: 'محمد بن أمين الوزان',
       phoneTitle: 'هاتف المكتب',
       emailTitle: 'البريد الإلكتروني',
+      licenseTitle: 'رقم الترخيص',
       addrTitle: 'العنوان',
       addr1: 'برج الشاشة، الدور 11، مكتب 1108',
       addr2: 'جدة، المملكة العربية السعودية',
@@ -135,6 +136,8 @@ export const translations = {
       quickContact: 'تواصل سريع',
       office: '(المكتب)',
       whatsapp: '(واتساب)',
+      landline: '(ثابت)',
+      license: 'ترخيص رقم (32/408)',
       addr: '📍 جدة - برج الشاشة',
       hours: '🕐 الأحد - الخميس: 9 ص - 6 م',
       copyright:
@@ -384,6 +387,7 @@ export const translations = {
       gmName: 'Mohammed bin Amin Al-Wazzan',
       phoneTitle: 'Office Phone',
       emailTitle: 'Email',
+      licenseTitle: 'License No.',
       addrTitle: 'Address',
       addr1: 'Al-Shasha Tower, 11th Floor, Office 1108',
       addr2: 'Jeddah, Saudi Arabia',
@@ -419,6 +423,8 @@ export const translations = {
       quickContact: 'Quick Contact',
       office: '(Office)',
       whatsapp: '(WhatsApp)',
+      landline: '(Landline)',
+      license: 'License No. 32/408',
       addr: '📍 Jeddah – Al-Shasha Tower',
       hours: '🕐 Sun – Thu: 9 AM – 6 PM',
       copyright:
