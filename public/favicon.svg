@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="20" fill="#2563eb"/>
-  <text x="50" y="68" font-size="55" text-anchor="middle" fill="#ffffff">⚖️</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 340 338">
+  <rect x="-20" y="-20" width="340" height="338" fill="#fcfaf5"/>
+  <rect x="0" y="0" width="34" height="298" fill="#491112"/>
+  <rect x="0" y="264" width="300" height="34" fill="#491112"/>
+  <rect x="101" y="0" width="199" height="213" fill="#b08d57"/>
+  <path d="M114 152 L199 14 L286 152" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <path d="M107 155 L292 155 Q200 226 107 155 Z" fill="#ffffff"/>
 </svg>

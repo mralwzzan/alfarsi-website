@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useLang } from '../context/LanguageContext';
 import LanguageToggle from '../components/LanguageToggle';
+import BrandLogo from '../components/BrandLogo';
 
 // صفحة تعيين كلمة مرور جديدة — يصلها المستخدم عبر رابط الاستعادة في بريده
 export default function ResetPassword() {
@@ -58,7 +59,7 @@ export default function ResetPassword() {
           <LanguageToggle className="border-slate-300 text-slate-600 hover:border-brand-400 hover:text-brand-600 bg-white" />
         </div>
         <Link to="/" className="flex items-center justify-center mb-8">
-          <img src="/logo.jpeg" alt={t('hero.logoAlt')} className="h-20 w-auto" />
+          <BrandLogo alt={t('hero.logoAlt')} markClass="h-16 w-auto" wordClass="h-12 w-auto" />
         </Link>
 
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-slate-200">

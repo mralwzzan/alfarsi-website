@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LanguageContext';
 import LanguageToggle from '../components/LanguageToggle';
 import { parseReminder } from '../lib/parseReminder';
+import BrandLogo from '../components/BrandLogo';
 
 const STATUS_CLS = {
   pending: 'bg-gold-100 text-gold-700',
@@ -288,7 +289,7 @@ export default function OwnerDashboard() {
       <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
-            <img src="/logo.jpeg" alt={t('hero.logoAlt')} className="h-11 w-auto" />
+            <BrandLogo alt={t('hero.logoAlt')} markClass="h-10 w-auto" wordClass="h-8 w-auto" />
             <span className="font-bold text-slate-800 hidden sm:inline">{isEmployee ? t('owner.employeePanelTitle') : t('owner.panelTitle')}</span>
           </Link>
           <div className="flex items-center gap-4">

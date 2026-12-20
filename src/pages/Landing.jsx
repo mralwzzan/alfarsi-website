@@ -1,9 +1,32 @@
 import React, { useState } from 'react';
-import { Menu, X, Phone, Mail, MapPin, Clock, ArrowRight, Check, LogIn, LayoutDashboard, User } from 'lucide-react';
+import {
+  Menu, X, Phone, Mail, MapPin, Clock, ArrowRight, Check, LogIn, LayoutDashboard, User,
+  Scale, Briefcase, ClipboardList, FileSignature, HardHat, ShieldCheck, Handshake, Lightbulb,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LanguageContext';
 import LanguageToggle from '../components/LanguageToggle';
+import BrandLogo, { BrandMark } from '../components/BrandLogo';
+
+// يزيل الرموز التعبيرية من العناوين الصغيرة لتطابق أسلوب البروفايل الرسمي
+const plain = (s) => (typeof s === 'string' ? s.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim() : s);
+
+// عنوان قسم بنمط البروفايل: عنوان صغير + عنوان كبير بخط أميري + خط ذهبي
+function SectionHead({ eyebrow, title, subtitle, light = false, center = true }) {
+  return (
+    <div className={`mb-14 ${center ? 'text-center' : ''}`}>
+      {eyebrow && (
+        <p className={`eyebrow mb-3 ${light ? 'text-gold-400' : 'text-brand-600'}`}>{plain(eyebrow)}</p>
+      )}
+      <h2 className={`font-display text-4xl md:text-5xl font-bold mb-4 leading-snug ${light ? 'text-white' : 'text-brand-600'}`}>
+        {title}
+      </h2>
+      <span className={`gold-rule ${center ? 'mx-auto' : ''} mb-5`}></span>
+      {subtitle && <p className={`text-lg ${light ? 'text-brand-100' : 'text-ink/70'}`}>{subtitle}</p>}
+    </div>
+  );
+}
 
 export default function AlFarsiLawOffice() {
   const navigate = useNavigate();
@@ -44,38 +67,71 @@ export default function AlFarsiLawOffice() {
 
   const accountLabel = user ? (isOwner ? t('nav.ownerPanel') : t('nav.account')) : t('nav.login');
 
+  // الخدمات (المفتاح العربي يُمرَّر لنموذج الحجز كما هو)
+  const services = [
+    { key: 'احوال شخصية', icon: Scale, title: t('services.personalTitle'), desc: t('services.personalDesc') },
+    { key: 'تجارية', icon: Briefcase, title: t('services.commercialTitle'), desc: t('services.commercialDesc') },
+    { key: 'عامة', icon: ClipboardList, title: t('services.generalTitle'), desc: t('services.generalDesc') },
+    { key: 'التوثيق', icon: FileSignature, title: t('services.docTitle'), desc: t('services.docDesc') },
+    { key: 'عمالية', icon: HardHat, title: t('services.laborTitle'), desc: t('services.laborDesc') },
+  ];
+
+  const prices = [
+    { key: 'احوال شخصية', icon: Scale, title: t('prices.personalTitle'), price: 300, features: t('prices.personalF') },
+    { key: 'تجارية', icon: Briefcase, title: t('prices.commercialTitle'), price: 750, features: t('prices.commercialF'), popular: true },
+    { key: 'عامة', icon: ClipboardList, title: t('prices.generalTitle'), price: 500, features: t('prices.generalF') },
+    { key: 'التوثيق', icon: FileSignature, title: t('prices.docTitle'), price: 750, features: t('prices.docF') },
+    { key: 'عمالية', icon: HardHat, title: t('prices.laborTitle'), price: 500, features: t('prices.laborF') },
+  ];
+
+  const inputClass =
+    'w-full bg-cream border border-gold-200 text-ink px-4 py-3 rounded-sm focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600';
+
+  const DiscountNote = () => (
+    <div className="mt-12 max-w-3xl mx-auto bg-sand border-s-4 border-gold-500 p-6 flex items-start gap-4">
+      <Lightbulb className="text-gold-600 shrink-0 mt-1" size={26} />
+      <div>
+        <h4 className="text-lg font-bold text-brand-600 mb-1">{t('services.discountTitle')}</h4>
+        <p className="text-ink/80 leading-relaxed">
+          {t('services.discountBody')}
+          <span className="block text-sm text-ink/60 mt-1">{t('services.discountNote')}</span>
+        </p>
+      </div>
+    </div>
+  );
+
   return (
-    <div className="w-full bg-white">
+    <div className="w-full bg-cream text-ink">
       {/* Navigation */}
-      <nav className="fixed w-full top-0 bg-white shadow-sm z-50">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <nav className="fixed w-full top-0 bg-cream/95 backdrop-blur border-b border-gold-200 z-50">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
           <a href="#" className="flex items-center">
-            <img src="/logo.jpeg" alt={t('hero.logoAlt')} className="h-12 md:h-14 w-auto" />
+            <BrandLogo alt={t('hero.logoAlt')} markClass="h-10 md:h-11 w-auto" wordClass="h-8 md:h-10 w-auto" />
           </a>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex gap-8">
-            <a href="#services" className="text-slate-700 hover:text-brand-600 font-semibold transition">{t('nav.services')}</a>
-            <a href="#prices" className="text-slate-700 hover:text-brand-600 font-semibold transition">{t('nav.prices')}</a>
-            <a href="#about" className="text-slate-700 hover:text-brand-600 font-semibold transition">{t('nav.about')}</a>
-            <a href="#contact" className="text-slate-700 hover:text-brand-600 font-semibold transition">{t('nav.contact')}</a>
+          <div className="hidden lg:flex gap-8">
+            <a href="#services" className="text-ink/80 hover:text-brand-600 font-medium transition">{t('nav.services')}</a>
+            <a href="#prices" className="text-ink/80 hover:text-brand-600 font-medium transition">{t('nav.prices')}</a>
+            <a href="#about" className="text-ink/80 hover:text-brand-600 font-medium transition">{t('nav.about')}</a>
+            <a href="#contact" className="text-ink/80 hover:text-brand-600 font-medium transition">{t('nav.contact')}</a>
           </div>
 
-          <div className="hidden md:flex gap-3 items-center">
-            <LanguageToggle className="border-slate-300 text-slate-700 hover:border-brand-400 hover:text-brand-600" />
-            <button onClick={() => navigate(accountPath)} className="flex items-center gap-2 text-slate-700 hover:text-brand-600 font-semibold transition">
+          <div className="hidden lg:flex gap-3 items-center">
+            <LanguageToggle className="border-gold-300 text-ink/80 hover:border-brand-600 hover:text-brand-600 !rounded-sm" />
+            <button onClick={() => navigate(accountPath)} className="flex items-center gap-2 text-ink/80 hover:text-brand-600 font-medium transition">
               {user ? <LayoutDashboard size={20} /> : <LogIn size={20} />}
               {accountLabel}
             </button>
-            <button onClick={() => openBookingForm()} className="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2 rounded-lg font-semibold transition">
+            <button onClick={() => openBookingForm()} className="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2 rounded-sm font-semibold transition">
               {t('nav.book')}
             </button>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
-            <LanguageToggle className="border-slate-300 text-slate-700" />
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <div className="lg:hidden flex items-center gap-2">
+            <LanguageToggle className="border-gold-300 text-ink/80 !rounded-sm" />
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-brand-600">
               {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
@@ -83,459 +139,291 @@ export default function AlFarsiLawOffice() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden bg-white border-t border-slate-200 py-4 px-4 space-y-3">
-            <a href="#services" onClick={() => setIsMenuOpen(false)} className="block text-slate-700 hover:text-brand-600 font-semibold py-2">{t('nav.services')}</a>
-            <a href="#prices" onClick={() => setIsMenuOpen(false)} className="block text-slate-700 hover:text-brand-600 font-semibold py-2">{t('nav.prices')}</a>
-            <a href="#about" onClick={() => setIsMenuOpen(false)} className="block text-slate-700 hover:text-brand-600 font-semibold py-2">{t('nav.about')}</a>
-            <a href="#contact" onClick={() => setIsMenuOpen(false)} className="block text-slate-700 hover:text-brand-600 font-semibold py-2">{t('nav.contact')}</a>
-            <button onClick={() => {setIsMenuOpen(false); navigate(accountPath);}} className="w-full border border-brand-600 text-brand-600 px-4 py-3 rounded-lg font-semibold text-center transition">
+          <div className="lg:hidden bg-cream border-t border-gold-200 py-4 px-4 space-y-3">
+            <a href="#services" onClick={() => setIsMenuOpen(false)} className="block text-ink/80 hover:text-brand-600 font-medium py-2">{t('nav.services')}</a>
+            <a href="#prices" onClick={() => setIsMenuOpen(false)} className="block text-ink/80 hover:text-brand-600 font-medium py-2">{t('nav.prices')}</a>
+            <a href="#about" onClick={() => setIsMenuOpen(false)} className="block text-ink/80 hover:text-brand-600 font-medium py-2">{t('nav.about')}</a>
+            <a href="#contact" onClick={() => setIsMenuOpen(false)} className="block text-ink/80 hover:text-brand-600 font-medium py-2">{t('nav.contact')}</a>
+            <button onClick={() => {setIsMenuOpen(false); navigate(accountPath);}} className="w-full border border-brand-600 text-brand-600 px-4 py-3 rounded-sm font-semibold text-center transition">
               {accountLabel}
             </button>
-            <button onClick={() => {setIsMenuOpen(false); openBookingForm();}} className="w-full bg-brand-600 hover:bg-brand-700 text-white px-4 py-3 rounded-lg font-semibold text-center transition">{t('nav.book')}</button>
+            <button onClick={() => {setIsMenuOpen(false); openBookingForm();}} className="w-full bg-brand-600 hover:bg-brand-700 text-white px-4 py-3 rounded-sm font-semibold text-center transition">{t('nav.book')}</button>
           </div>
         )}
       </nav>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-32 pb-20 px-4 hero-animated">
-        {/* خلفية برغندي أحمر غامق متحركة: توهّجات + نقاط ضوئية حمراء ناعمة (بدون ذهبي) */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="hero-blob" style={{ width: '460px', height: '460px', top: '-100px', right: '-80px', background: 'radial-gradient(circle, rgba(160,45,62,0.5), transparent 70%)' }}></div>
-          <div className="hero-blob" style={{ width: '380px', height: '380px', bottom: '-120px', left: '-60px', background: 'radial-gradient(circle, rgba(90,19,31,0.6), transparent 70%)', animationDelay: '5s' }}></div>
-          <div className="hero-blob" style={{ width: '320px', height: '320px', top: '36%', left: '40%', background: 'radial-gradient(circle, rgba(200,90,105,0.28), transparent 70%)', animationDelay: '9s' }}></div>
-
-          {/* نقاط ضوئية حمراء/وردية ناعمة تطفو */}
-          <span className="bokeh soft" style={{ width: '130px', height: '130px', top: '12%', left: '10%', '--bd': '14s', '--bx': '26px', '--by': '-40px' }}></span>
-          <span className="bokeh" style={{ width: '46px', height: '46px', top: '22%', left: '78%', '--bd': '12s', '--bx': '-22px', '--by': '30px', animationDelay: '1.5s' }}></span>
-          <span className="bokeh soft" style={{ width: '95px', height: '95px', top: '60%', left: '20%', '--bd': '17s', '--bx': '18px', '--by': '-28px', animationDelay: '3s' }}></span>
-          <span className="bokeh" style={{ width: '32px', height: '32px', top: '70%', left: '62%', '--bd': '10s', '--bx': '-16px', '--by': '-24px', animationDelay: '0.8s' }}></span>
-          <span className="bokeh" style={{ width: '60px', height: '60px', top: '15%', left: '52%', '--bd': '13s', '--bx': '20px', '--by': '34px', animationDelay: '2.2s' }}></span>
-          <span className="bokeh soft" style={{ width: '150px', height: '150px', bottom: '8%', right: '12%', '--bd': '19s', '--bx': '-30px', '--by': '-26px', animationDelay: '4s' }}></span>
-
-          <div className="hero-vignette"></div>
-        </div>
-        <div className="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      {/* Hero Section — بنمط غلاف البروفايل */}
+      <section className="profile-cover overflow-hidden pt-36 pb-24 px-4">
+        <div className="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
           <div>
-            <div className="hero-enter inline-block mb-6 px-4 py-2 bg-gold-500/20 border border-gold-500/40 rounded-full">
-              <p className="text-gold-300 font-semibold text-sm">{t('hero.badge')}</p>
-            </div>
-            <h1 className="hero-enter-2 font-display text-3xl md:text-5xl font-bold text-white mb-6 leading-relaxed">
-              {t('hero.titleBefore')}<span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 to-gold-500">{t('hero.titleName')}</span>{t('hero.titleAfter')}
+            <p className="hero-enter eyebrow text-gold-400 mb-6">{plain(t('hero.badge'))}</p>
+            <h1 className="hero-enter-2 font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-snug">
+              {t('hero.titleBefore')}<span className="text-gold-400">{t('hero.titleName')}</span>{t('hero.titleAfter')}
             </h1>
-            <p className="hero-enter-3 text-xl text-brand-100 mb-8 leading-relaxed">
+            <span className="gold-rule mb-6"></span>
+            <p className="hero-enter-3 text-lg md:text-xl text-brand-100 mb-10 leading-relaxed">
               {t('hero.subtitle')}
             </p>
             <div className="hero-enter-3 flex gap-4 flex-wrap">
               <button
                 onClick={() => openBookingForm('احوال شخصية')}
-                className="bg-gold-500 hover:bg-gold-600 text-brand-900 px-8 py-4 rounded-lg font-bold text-lg transition shadow-lg hover:shadow-xl flex items-center gap-2"
+                className="bg-gold-500 hover:bg-gold-400 text-brand-900 px-8 py-4 rounded-sm font-bold text-lg transition flex items-center gap-2"
               >
                 {t('hero.bookBtn')} <ArrowRight size={20} />
               </button>
-              <a href="#contact" className="bg-transparent border-2 border-gold-400 text-gold-200 hover:bg-white/10 px-8 py-4 rounded-lg font-bold text-lg transition">
+              <a href="#contact" className="border border-white/60 text-white hover:bg-white/10 px-8 py-4 rounded-sm font-bold text-lg transition">
                 {t('hero.contactBtn')}
               </a>
             </div>
           </div>
 
-          <div className="hero-enter-card relative">
-            <div className="bg-gradient-to-br from-gold-400 to-brand-600 rounded-3xl p-1 shadow-2xl">
-              <div className="bg-white rounded-3xl p-10 text-center">
-                <img src="/logo.jpeg" alt={t('hero.logoAlt')} className="w-full max-w-xs mx-auto mb-6" />
-                <h3 className="text-2xl font-bold text-slate-800 mb-3">{t('hero.cardTitle')}</h3>
-                <p className="text-slate-600 mb-8">{t('hero.cardSubtitle')}</p>
-                <div className="space-y-3 text-start">
-                  <div className="flex items-center gap-3 text-slate-700">
-                    <Check className="text-gold-600" size={20} />
-                    <span>{t('hero.cardF1')}</span>
+          <div className="hero-enter-card">
+            <div className="border border-white/25 p-10 md:p-12 text-center">
+              <BrandMark tone="light" className="h-24 w-auto mx-auto mb-8" />
+              <img src="/brand/wordmark-ar-light.png" alt={t('hero.logoAlt')} className="w-full max-w-sm mx-auto mb-4" />
+              <img src="/brand/wordmark-en-light.png" alt="" aria-hidden="true" className="w-full max-w-[16rem] mx-auto mb-8 opacity-90" />
+              <span className="gold-rule mx-auto mb-8"></span>
+              <h3 className="font-display text-2xl font-bold text-white mb-2">{t('hero.cardTitle')}</h3>
+              <p className="text-brand-100 mb-8">{t('hero.cardSubtitle')}</p>
+              <div className="space-y-3 text-start max-w-xs mx-auto">
+                {[t('hero.cardF1'), t('hero.cardF2'), t('hero.cardF3')].map((f, i) => (
+                  <div key={i} className="flex items-center gap-3 text-brand-50">
+                    <span className="w-2 h-2 bg-gold-500 shrink-0"></span>
+                    <span>{f}</span>
                   </div>
-                  <div className="flex items-center gap-3 text-slate-700">
-                    <Check className="text-gold-600" size={20} />
-                    <span>{t('hero.cardF2')}</span>
-                  </div>
-                  <div className="flex items-center gap-3 text-slate-700">
-                    <Check className="text-gold-600" size={20} />
-                    <span>{t('hero.cardF3')}</span>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
+      <div className="gold-band"></div>
 
       {/* Mission / Goal Section */}
-      <section className="py-20 px-4 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-block mb-4 px-4 py-2 bg-gold-100 rounded-full">
-            <p className="text-brand-700 font-semibold text-sm">{t('mission.badge')}</p>
+      <section className="py-24 px-4 bg-cream">
+        <div className="max-w-5xl mx-auto">
+          <SectionHead eyebrow={t('mission.badge')} title={t('mission.title')} />
+          <div className="max-w-3xl mx-auto text-center -mt-6 mb-14">
+            <p className="text-xl text-ink/80 leading-loose mb-4">{t('mission.p1')}</p>
+            <p className="text-lg text-ink/60 leading-loose">{t('mission.p2')}</p>
           </div>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-brand-800 mb-6 leading-relaxed">
-            {t('mission.title')}
-          </h2>
-          <p className="text-xl text-slate-600 leading-loose mb-4">
-            {t('mission.p1')}
-          </p>
-          <p className="text-lg text-slate-500 leading-loose mb-12">
-            {t('mission.p2')}
-          </p>
 
           <div className="grid md:grid-cols-3 gap-6 text-start">
-            <div className="bg-gradient-to-br from-brand-50 to-white rounded-2xl p-6 border border-brand-100 shadow-sm">
-              <div className="text-4xl mb-3">🛡️</div>
-              <h3 className="text-xl font-bold text-brand-800 mb-2">{t('mission.c1Title')}</h3>
-              <p className="text-slate-600 leading-relaxed">{t('mission.c1Body')}</p>
-            </div>
-            <div className="bg-gradient-to-br from-gold-50 to-white rounded-2xl p-6 border border-gold-200 shadow-sm">
-              <div className="text-4xl mb-3">⚖️</div>
-              <h3 className="text-xl font-bold text-brand-800 mb-2">{t('mission.c2Title')}</h3>
-              <p className="text-slate-600 leading-relaxed">{t('mission.c2Body')}</p>
-            </div>
-            <div className="bg-gradient-to-br from-brand-50 to-white rounded-2xl p-6 border border-brand-100 shadow-sm">
-              <div className="text-4xl mb-3">🤝</div>
-              <h3 className="text-xl font-bold text-brand-800 mb-2">{t('mission.c3Title')}</h3>
-              <p className="text-slate-600 leading-relaxed">{t('mission.c3Body')}</p>
-            </div>
+            {[
+              { icon: ShieldCheck, title: t('mission.c1Title'), body: t('mission.c1Body'), dark: false },
+              { icon: Scale, title: t('mission.c2Title'), body: t('mission.c2Body'), dark: true },
+              { icon: Handshake, title: t('mission.c3Title'), body: t('mission.c3Body'), dark: false },
+            ].map(({ icon: Icon, title, body, dark }, i) => (
+              <div key={i} className={`profile-card p-8 border-t-2 ${dark ? 'bg-brand-600 border-gold-500 text-white' : 'bg-sand border-brand-600'}`}>
+                <Icon className={dark ? 'text-gold-400 mb-4' : 'text-brand-600 mb-4'} size={34} strokeWidth={1.5} />
+                <h3 className={`font-display text-2xl font-bold mb-2 ${dark ? 'text-white' : 'text-brand-600'}`}>{title}</h3>
+                <p className={`leading-relaxed ${dark ? 'text-brand-100' : 'text-ink/70'}`}>{body}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section id="services" className="services-3d py-24 px-4">
-        <span className="glow-orb" style={{ width: '320px', height: '320px', background: '#b03a4c', top: '8%', right: '6%' }}></span>
-        <span className="glow-orb" style={{ width: '280px', height: '280px', background: '#7d1f2e', bottom: '10%', left: '4%', animationDelay: '6s' }}></span>
-        <div className="relative z-10 max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="inline-block mb-4 px-4 py-2 bg-gold-500/20 border border-gold-500/40 rounded-full">
-              <p className="text-gold-300 font-semibold text-sm">{t('services.badge')}</p>
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-lg">{t('services.title')}</h2>
-            <p className="text-xl text-brand-100">{t('services.subtitle')}</p>
+      <section id="services" className="py-24 px-4 bg-brand-600">
+        <div className="max-w-6xl mx-auto">
+          <SectionHead light eyebrow={t('services.badge')} title={t('services.title')} subtitle={t('services.subtitle')} />
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map(({ key, icon: Icon, title, desc }, i) => (
+              <div
+                key={key}
+                className="profile-card bg-cream border-t-2 border-gold-500 p-8 cursor-pointer flex flex-col"
+                onClick={() => openBookingForm(key)}
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <span className="font-display text-4xl font-bold text-gold-500">{String(i + 1).padStart(2, '0')}</span>
+                  <Icon className="text-brand-600" size={32} strokeWidth={1.5} />
+                </div>
+                <h3 className="font-display text-2xl font-bold text-brand-600 mb-3">{title}</h3>
+                <p className="text-ink/75 mb-6 leading-relaxed flex-1">{desc}</p>
+                <button onClick={(e) => { e.stopPropagation(); openBookingForm(key); }} className="flex items-center text-brand-600 font-semibold hover:gap-3 transition-all gap-2">
+                  {t('services.book')} <ArrowRight size={20} />
+                </button>
+              </div>
+            ))}
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Service 1 */}
-            <div className="service-card-3d bg-gradient-to-br from-brand-50 to-brand-100 rounded-2xl p-8 border border-brand-200 cursor-pointer" onClick={() => openBookingForm('احوال شخصية')}>
-              <div className="text-5xl mb-6">⚖️</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">{t('services.personalTitle')}</h3>
-              <p className="text-slate-700 mb-6 leading-relaxed">{t('services.personalDesc')}</p>
-              <button onClick={() => openBookingForm('احوال شخصية')} className="flex items-center text-brand-600 font-semibold hover:gap-3 transition-all gap-2">
-                {t('services.book')} <ArrowRight size={20} />
-              </button>
-            </div>
-
-            {/* Service 2 */}
-            <div className="service-card-3d bg-gradient-to-br from-gold-50 to-gold-100 rounded-2xl p-8 border border-gold-200 cursor-pointer" onClick={() => openBookingForm('تجارية')}>
-              <div className="text-5xl mb-6">💼</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">{t('services.commercialTitle')}</h3>
-              <p className="text-slate-700 mb-6 leading-relaxed">{t('services.commercialDesc')}</p>
-              <button onClick={() => openBookingForm('تجارية')} className="flex items-center text-gold-600 font-semibold hover:gap-3 transition-all gap-2">
-                {t('services.book')} <ArrowRight size={20} />
-              </button>
-            </div>
-
-            {/* Service 3 */}
-            <div className="service-card-3d bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 border border-green-200 cursor-pointer" onClick={() => openBookingForm('عامة')}>
-              <div className="text-5xl mb-6">📋</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">{t('services.generalTitle')}</h3>
-              <p className="text-slate-700 mb-6 leading-relaxed">{t('services.generalDesc')}</p>
-              <button onClick={() => openBookingForm('عامة')} className="flex items-center text-green-600 font-semibold hover:gap-3 transition-all gap-2">
-                {t('services.book')} <ArrowRight size={20} />
-              </button>
-            </div>
-
-            {/* Service 4 */}
-            <div className="service-card-3d bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 border border-purple-200 cursor-pointer" onClick={() => openBookingForm('التوثيق')}>
-              <div className="text-5xl mb-6">📝</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">{t('services.docTitle')}</h3>
-              <p className="text-slate-700 mb-6 leading-relaxed">{t('services.docDesc')}</p>
-              <button onClick={() => openBookingForm('التوثيق')} className="flex items-center text-purple-600 font-semibold hover:gap-3 transition-all gap-2">
-                {t('services.book')} <ArrowRight size={20} />
-              </button>
-            </div>
-
-            {/* Service 5 */}
-            <div className="service-card-3d bg-gradient-to-br from-teal-50 to-teal-100 rounded-2xl p-8 border border-teal-200 cursor-pointer" onClick={() => openBookingForm('عمالية')}>
-              <div className="text-5xl mb-6">👷</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">{t('services.laborTitle')}</h3>
-              <p className="text-slate-700 mb-6 leading-relaxed">{t('services.laborDesc')}</p>
-              <button onClick={() => openBookingForm('عمالية')} className="flex items-center text-teal-600 font-semibold hover:gap-3 transition-all gap-2">
-                {t('services.book')} <ArrowRight size={20} />
-              </button>
-            </div>
-          </div>
-
-          {/* ملاحظة خصم قيمة الاستشارة */}
-          <div className="mt-10 max-w-3xl mx-auto bg-gradient-to-l from-gold-50 to-white border-2 border-gold-300 rounded-2xl p-6 flex items-start gap-4 shadow-sm">
-            <div className="text-3xl">💡</div>
-            <div>
-              <h4 className="text-lg font-bold text-brand-800 mb-1">{t('services.discountTitle')}</h4>
-              <p className="text-slate-700 leading-relaxed">
-                {t('services.discountBody')}
-                <span className="block text-sm text-slate-500 mt-1">{t('services.discountNote')}</span>
-              </p>
-            </div>
-          </div>
+          <DiscountNote />
         </div>
       </section>
 
       {/* Prices Section */}
-      <section id="prices" className="py-20 px-4 bg-gradient-to-br from-slate-50 to-slate-100">
+      <section id="prices" className="py-24 px-4 bg-sand">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-brand-800 mb-4">{t('prices.title')}</h2>
-            <p className="text-xl text-slate-600">{t('prices.subtitle')}</p>
+          <SectionHead title={t('prices.title')} subtitle={t('prices.subtitle')} />
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {prices.map(({ key, icon: Icon, title, price, features, popular }) => (
+              <div
+                key={key}
+                className={`profile-card bg-cream p-8 relative flex flex-col border-t-2 ${popular ? 'border-gold-500 ring-1 ring-gold-500' : 'border-brand-600'}`}
+              >
+                {popular && (
+                  <div className="absolute -top-3.5 start-8 bg-gold-500 text-brand-900 px-4 py-1 text-sm font-bold">{t('prices.popular')}</div>
+                )}
+                <Icon className="text-brand-600 mb-4" size={32} strokeWidth={1.5} />
+                <h3 className="font-display text-2xl font-bold text-brand-600 mb-2">{title}</h3>
+                <div className="text-4xl font-bold text-ink mb-6">
+                  {price} <span className="text-lg font-medium text-ink/60">{t('prices.currency')}</span>
+                </div>
+                <ul className="space-y-3 mb-8 text-ink/80 flex-1">
+                  {features.map((f, i) => (
+                    <li key={i} className="flex items-center gap-2"><Check size={18} className="text-gold-600 shrink-0" /> {f}</li>
+                  ))}
+                </ul>
+                <button
+                  onClick={() => openBookingForm(key)}
+                  className={`w-full py-3 rounded-sm font-bold transition ${popular ? 'bg-gold-500 hover:bg-gold-400 text-brand-900' : 'bg-brand-600 hover:bg-brand-700 text-white'}`}
+                >
+                  {t('prices.book')}
+                </button>
+              </div>
+            ))}
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-md hover:shadow-lg transition">
-              <div className="text-4xl mb-4">⚖️</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-2">{t('prices.personalTitle')}</h3>
-              <div className="text-4xl font-bold text-brand-600 mb-6">300 <span className="text-lg">{t('prices.currency')}</span></div>
-              <ul className="space-y-3 mb-8 text-slate-700">
-                {t('prices.personalF').map((f, i) => (
-                  <li key={i} className="flex items-center gap-2"><Check size={20} className="text-green-500" /> {f}</li>
-                ))}
-              </ul>
-              <button onClick={() => openBookingForm('احوال شخصية')} className="w-full bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-lg font-bold transition">
-                {t('prices.book')}
-              </button>
-            </div>
-
-            <div className="bg-white rounded-2xl p-8 border-2 border-gold-500 shadow-lg relative">
-              <div className="absolute -top-4 start-8 bg-gold-500 text-white px-4 py-1 rounded-full text-sm font-bold">{t('prices.popular')}</div>
-              <div className="text-4xl mb-4">💼</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-2">{t('prices.commercialTitle')}</h3>
-              <div className="text-4xl font-bold text-gold-600 mb-6">750 <span className="text-lg">{t('prices.currency')}</span></div>
-              <ul className="space-y-3 mb-8 text-slate-700">
-                {t('prices.commercialF').map((f, i) => (
-                  <li key={i} className="flex items-center gap-2"><Check size={20} className="text-green-500" /> {f}</li>
-                ))}
-              </ul>
-              <button onClick={() => openBookingForm('تجارية')} className="w-full bg-gold-600 hover:bg-gold-700 text-white py-3 rounded-lg font-bold transition">
-                {t('prices.book')}
-              </button>
-            </div>
-
-            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-md hover:shadow-lg transition">
-              <div className="text-4xl mb-4">📋</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-2">{t('prices.generalTitle')}</h3>
-              <div className="text-4xl font-bold text-green-600 mb-6">500 <span className="text-lg">{t('prices.currency')}</span></div>
-              <ul className="space-y-3 mb-8 text-slate-700">
-                {t('prices.generalF').map((f, i) => (
-                  <li key={i} className="flex items-center gap-2"><Check size={20} className="text-green-500" /> {f}</li>
-                ))}
-              </ul>
-              <button onClick={() => openBookingForm('عامة')} className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold transition">
-                {t('prices.book')}
-              </button>
-            </div>
-
-            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-md hover:shadow-lg transition">
-              <div className="text-4xl mb-4">📝</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-2">{t('prices.docTitle')}</h3>
-              <div className="text-4xl font-bold text-purple-600 mb-6">750 <span className="text-lg">{t('prices.currency')}</span></div>
-              <ul className="space-y-3 mb-8 text-slate-700">
-                {t('prices.docF').map((f, i) => (
-                  <li key={i} className="flex items-center gap-2"><Check size={20} className="text-green-500" /> {f}</li>
-                ))}
-              </ul>
-              <button onClick={() => openBookingForm('التوثيق')} className="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-bold transition">
-                {t('prices.book')}
-              </button>
-            </div>
-
-            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-md hover:shadow-lg transition">
-              <div className="text-4xl mb-4">👷</div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-2">{t('prices.laborTitle')}</h3>
-              <div className="text-4xl font-bold text-teal-600 mb-6">500 <span className="text-lg">{t('prices.currency')}</span></div>
-              <ul className="space-y-3 mb-8 text-slate-700">
-                {t('prices.laborF').map((f, i) => (
-                  <li key={i} className="flex items-center gap-2"><Check size={20} className="text-green-500" /> {f}</li>
-                ))}
-              </ul>
-              <button onClick={() => openBookingForm('عمالية')} className="w-full bg-teal-600 hover:bg-teal-700 text-white py-3 rounded-lg font-bold transition">
-                {t('prices.book')}
-              </button>
-            </div>
-          </div>
-
-          {/* ملاحظة خصم قيمة الاستشارة */}
-          <div className="mt-10 max-w-3xl mx-auto bg-gradient-to-l from-gold-50 to-white border-2 border-gold-300 rounded-2xl p-6 flex items-start gap-4 shadow-sm">
-            <div className="text-3xl">💡</div>
-            <div>
-              <h4 className="text-lg font-bold text-brand-800 mb-1">{t('services.discountTitle')}</h4>
-              <p className="text-slate-700 leading-relaxed">
-                {t('services.discountBody')}
-                <span className="block text-sm text-slate-500 mt-1">{t('services.discountNote')}</span>
-              </p>
-            </div>
-          </div>
+          <DiscountNote />
         </div>
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-20 px-4 bg-white">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <section id="about" className="py-24 px-4 bg-cream">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
           <div>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-brand-800 mb-6">{t('about.title')}</h2>
-            <p className="text-lg text-slate-700 mb-6 leading-relaxed">
-              {t('about.p1')}
-            </p>
-            <p className="text-lg text-slate-700 mb-8 leading-relaxed">
-              {t('about.p2')}
-            </p>
-            <div className="space-y-4">
-              <div className="flex items-start gap-4">
-                <Check className="text-green-500 mt-1" size={24} />
-                <div>
-                  <h4 className="text-lg font-bold text-slate-800">{t('about.f1Title')}</h4>
-                  <p className="text-slate-600">{t('about.f1Body')}</p>
+            <SectionHead center={false} eyebrow={t('nav.about')} title={t('about.title')} />
+            <p className="text-lg text-ink/80 mb-6 leading-relaxed -mt-6">{t('about.p1')}</p>
+            <p className="text-lg text-ink/80 mb-8 leading-relaxed">{t('about.p2')}</p>
+            <div className="space-y-5">
+              {[
+                [t('about.f1Title'), t('about.f1Body')],
+                [t('about.f2Title'), t('about.f2Body')],
+                [t('about.f3Title'), t('about.f3Body')],
+              ].map(([title, body], i) => (
+                <div key={i} className="flex items-start gap-4">
+                  <span className="w-2.5 h-2.5 bg-brand-600 mt-2.5 shrink-0"></span>
+                  <div>
+                    <h4 className="text-lg font-bold text-brand-600">{title}</h4>
+                    <p className="text-ink/70">{body}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <Check className="text-green-500 mt-1" size={24} />
-                <div>
-                  <h4 className="text-lg font-bold text-slate-800">{t('about.f2Title')}</h4>
-                  <p className="text-slate-600">{t('about.f2Body')}</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <Check className="text-green-500 mt-1" size={24} />
-                <div>
-                  <h4 className="text-lg font-bold text-slate-800">{t('about.f3Title')}</h4>
-                  <p className="text-slate-600">{t('about.f3Body')}</p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6">
-            <div className="bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl p-8 text-white shadow-lg">
-              <div className="text-5xl font-bold mb-2">50+</div>
-              <p className="text-brand-100">{t('about.stat1')}</p>
-            </div>
-            <div className="bg-gradient-to-br from-gold-500 to-gold-600 rounded-2xl p-8 text-white shadow-lg">
-              <div className="text-5xl font-bold mb-2">100%</div>
-              <p className="text-gold-100">{t('about.stat2')}</p>
-            </div>
-            <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-8 text-white shadow-lg">
-              <div className="text-5xl font-bold mb-2">24/7</div>
-              <p className="text-green-100">{t('about.stat3')}</p>
-            </div>
-            <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-8 text-white shadow-lg">
-              <div className="text-5xl font-bold mb-2">{t('about.stat4City')}</div>
-              <p className="text-purple-100">{t('about.stat4')}</p>
-            </div>
+          <div className="grid grid-cols-2 border-t border-b border-brand-600">
+            {[
+              ['50+', t('about.stat1')],
+              ['100%', t('about.stat2')],
+              ['24/7', t('about.stat3')],
+              [t('about.stat4City'), t('about.stat4')],
+            ].map(([num, label], i) => (
+              <div key={i} className={`p-8 ${i % 2 === 0 ? 'border-e' : ''} ${i < 2 ? 'border-b' : ''} border-gold-200 ${i === 1 || i === 2 ? 'bg-sand' : ''}`}>
+                <div className="font-display text-5xl font-bold text-brand-600 mb-2">{num}</div>
+                <p className="text-ink/70">{label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-20 px-4 bg-gradient-to-br from-slate-50 to-slate-100">
+      {/* Contact Section — بنمط الصفحة الأخيرة من البروفايل */}
+      <section id="contact" className="py-24 px-4 bg-brand-600">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12">
             <div>
-              <h2 className="font-display text-4xl md:text-5xl font-bold text-brand-800 mb-8">{t('contact.title')}</h2>
+              <SectionHead light center={false} title={t('contact.title')} />
 
-              <div className="space-y-6 mb-8">
-                <div className="flex items-start gap-4">
-                  <User className="text-brand-600 mt-1" size={28} />
-                  <div>
-                    <h4 className="text-lg font-bold text-slate-800">{t('contact.gmTitle')}</h4>
-                    <p className="text-slate-700 text-lg">{t('contact.gmName')}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Phone className="text-brand-600 mt-1" size={28} />
-                  <div>
-                    <h4 className="text-lg font-bold text-slate-800">{t('contact.phoneTitle')}</h4>
-                    <a href="https://wa.me/966590164400" target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline text-lg block" dir="ltr">
+              <div className="space-y-6 mb-10 -mt-4">
+                {[
+                  { icon: User, title: t('contact.gmTitle'), body: <p className="text-white text-lg">{t('contact.gmName')}</p> },
+                  { icon: Phone, title: t('contact.phoneTitle'), body: (
+                    <a href="https://wa.me/966590164400" target="_blank" rel="noopener noreferrer" className="text-white hover:text-gold-300 text-lg block" dir="ltr">
                       0590164400
                     </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Mail className="text-brand-600 mt-1" size={28} />
-                  <div>
-                    <h4 className="text-lg font-bold text-slate-800">{t('contact.emailTitle')}</h4>
-                    <a href="mailto:mr.alwzzan@gmail.com" className="text-brand-600 hover:underline text-lg">
+                  ) },
+                  { icon: Mail, title: t('contact.emailTitle'), body: (
+                    <a href="mailto:mr.alwzzan@gmail.com" className="text-white hover:text-gold-300 text-lg">
                       mr.alwzzan@gmail.com
                     </a>
+                  ) },
+                  { icon: MapPin, title: t('contact.addrTitle'), body: (
+                    <>
+                      <p className="text-white">{t('contact.addr1')}</p>
+                      <p className="text-brand-100">{t('contact.addr2')}</p>
+                    </>
+                  ) },
+                  { icon: Clock, title: t('contact.hoursTitle'), body: (
+                    <>
+                      <p className="text-white">{t('contact.hours1')}</p>
+                      <p className="text-white">{t('contact.hours2')}</p>
+                    </>
+                  ) },
+                ].map(({ icon: Icon, title, body }, i) => (
+                  <div key={i} className="flex items-start gap-4">
+                    <span className="bg-cream text-brand-600 p-2.5 shrink-0"><Icon size={22} strokeWidth={1.6} /></span>
+                    <div>
+                      <h4 className="text-sm font-medium text-brand-200 mb-0.5">{title}</h4>
+                      {body}
+                    </div>
                   </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <MapPin className="text-brand-600 mt-1" size={28} />
-                  <div>
-                    <h4 className="text-lg font-bold text-slate-800">{t('contact.addrTitle')}</h4>
-                    <p className="text-slate-700">{t('contact.addr1')}</p>
-                    <p className="text-slate-600">{t('contact.addr2')}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Clock className="text-brand-600 mt-1" size={28} />
-                  <div>
-                    <h4 className="text-lg font-bold text-slate-800">{t('contact.hoursTitle')}</h4>
-                    <p className="text-slate-700">{t('contact.hours1')}</p>
-                    <p className="text-slate-700">{t('contact.hours2')}</p>
-                  </div>
-                </div>
+                ))}
               </div>
 
-              <a href="https://maps.google.com/?q=برج+الشاشة+جدة" target="_blank" rel="noopener noreferrer" className="inline-block bg-brand-600 hover:bg-brand-700 text-white px-8 py-3 rounded-lg font-bold transition">
+              <a href="https://maps.google.com/?q=برج+الشاشة+جدة" target="_blank" rel="noopener noreferrer" className="inline-block bg-gold-500 hover:bg-gold-400 text-brand-900 px-8 py-3 rounded-sm font-bold transition">
                 {t('contact.mapBtn')}
               </a>
             </div>
 
-            <form onSubmit={handleContactSubmit} className="bg-white rounded-2xl p-8 shadow-lg">
-              <h3 className="text-2xl font-bold text-slate-800 mb-6">{t('contact.formTitle')}</h3>
+            <form onSubmit={handleContactSubmit} className="bg-cream p-8 border-t-2 border-gold-500">
+              <h3 className="font-display text-2xl font-bold text-brand-600 mb-6">{t('contact.formTitle')}</h3>
 
               <div className="mb-4">
-                <label className="block text-slate-700 font-semibold mb-2">{t('contact.name')}</label>
+                <label className="block text-ink/80 font-semibold mb-2">{t('contact.name')}</label>
                 <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  className="w-full bg-slate-50 border border-slate-300 text-slate-800 px-4 py-3 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+                  className={inputClass}
                   placeholder={t('contact.namePh')}
                   required
                 />
               </div>
 
               <div className="mb-4">
-                <label className="block text-slate-700 font-semibold mb-2">{t('contact.email')}</label>
+                <label className="block text-ink/80 font-semibold mb-2">{t('contact.email')}</label>
                 <input
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  className="w-full bg-slate-50 border border-slate-300 text-slate-800 px-4 py-3 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+                  className={inputClass}
                   placeholder="example@email.com"
                   required
                 />
               </div>
 
               <div className="mb-4">
-                <label className="block text-slate-700 font-semibold mb-2">{t('contact.phone')}</label>
+                <label className="block text-ink/80 font-semibold mb-2">{t('contact.phone')}</label>
                 <input
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                  className="w-full bg-slate-50 border border-slate-300 text-slate-800 px-4 py-3 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+                  className={inputClass}
                   placeholder="0551234567"
                   required
                 />
               </div>
 
               <div className="mb-6">
-                <label className="block text-slate-700 font-semibold mb-2">{t('contact.message')}</label>
+                <label className="block text-ink/80 font-semibold mb-2">{t('contact.message')}</label>
                 <textarea
                   value={formData.message}
                   onChange={(e) => setFormData({...formData, message: e.target.value})}
-                  className="w-full bg-slate-50 border border-slate-300 text-slate-800 px-4 py-3 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 h-32 resize-none"
+                  className={`${inputClass} h-32 resize-none`}
                   placeholder={t('contact.messagePh')}
                   required
                 />
@@ -543,7 +431,7 @@ export default function AlFarsiLawOffice() {
 
               <button
                 type="submit"
-                className="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-lg transition"
+                className="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-sm transition"
               >
                 {t('contact.send')}
               </button>
@@ -553,39 +441,40 @@ export default function AlFarsiLawOffice() {
       </section>
 
       {/* App CTA Section */}
-      <section className="py-20 px-4 bg-gradient-to-r from-brand-600 to-brand-700 text-white">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">{t('cta.title')}</h2>
-          <p className="text-xl text-brand-100 mb-8 max-w-2xl mx-auto">
+      <section className="py-24 px-4 bg-cream">
+        <div className="max-w-4xl mx-auto text-center">
+          <BrandMark className="h-16 w-auto mx-auto mb-8" />
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-brand-600 mb-5">{t('cta.title')}</h2>
+          <span className="gold-rule mx-auto mb-6"></span>
+          <p className="text-xl text-ink/70 mb-10 max-w-2xl mx-auto">
             {t('cta.body')}
           </p>
-          <button onClick={() => openBookingForm('احوال شخصية')} className="bg-white text-brand-600 hover:bg-brand-50 px-12 py-4 rounded-lg font-bold text-lg transition shadow-lg">
+          <button onClick={() => openBookingForm('احوال شخصية')} className="bg-brand-600 hover:bg-brand-700 text-white px-12 py-4 rounded-sm font-bold text-lg transition">
             {t('cta.btn')}
           </button>
-          <p className="text-brand-100 mt-6 text-sm">
+          <p className="text-ink/60 mt-6 text-sm">
             {t('cta.note')}
           </p>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-brand-900 text-brand-100 py-12 px-4">
+      <div className="gold-band"></div>
+      <footer className="bg-brand-900 text-brand-100 py-14 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
+          <div className="grid md:grid-cols-3 gap-10 mb-10">
             <div>
-              <div className="mb-4">
-                <div className="bg-white rounded-xl p-3 inline-block">
-                  <img src="/logo.jpeg" alt={t('hero.logoAlt')} className="h-14 w-auto" />
-                </div>
+              <div className="mb-5">
+                <BrandLogo tone="light" alt={t('hero.logoAlt')} markClass="h-12 w-auto" wordClass="h-10 w-auto" />
               </div>
-              <p className="text-sm mb-3">{t('footer.tagline')}</p>
-              <div className="border-t border-brand-700 pt-3 space-y-1">
-                <p className="text-xs text-brand-200">{t('footer.gmLabel')}</p>
+              <p className="text-sm mb-4">{t('footer.tagline')}</p>
+              <div className="border-t border-white/15 pt-4 space-y-1.5">
+                <p className="text-xs text-gold-400">{t('footer.gmLabel')}</p>
                 <p className="text-white font-bold">{t('footer.gmName')}</p>
-                <p className="text-sm">📞 <a href="tel:0551055959" className="hover:text-white transition"><span dir="ltr">0551055959</span></a></p>
-                <p className="text-sm">📧 <a href="mailto:mr.alwzzan@gmail.com" className="hover:text-white transition">mr.alwzzan@gmail.com</a></p>
+                <p className="text-sm flex items-center gap-2"><Phone size={14} className="text-gold-400" /><a href="tel:0551055959" className="hover:text-white transition"><span dir="ltr">0551055959</span></a></p>
+                <p className="text-sm flex items-center gap-2"><Mail size={14} className="text-gold-400" /><a href="mailto:mr.alwzzan@gmail.com" className="hover:text-white transition">mr.alwzzan@gmail.com</a></p>
                 <a href="https://x.com/lawyeralwazzan" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm hover:text-white transition pt-1">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" className="text-gold-400">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                   </svg>
                   <span dir="ltr">@lawyeralwazzan</span>
@@ -594,7 +483,7 @@ export default function AlFarsiLawOffice() {
             </div>
 
             <div>
-              <h4 className="text-white font-bold mb-4">{t('footer.quickLinks')}</h4>
+              <h4 className="text-gold-400 font-bold mb-4">{t('footer.quickLinks')}</h4>
               <ul className="space-y-2 text-sm">
                 <li><a href="#services" className="hover:text-white transition">{t('nav.services')}</a></li>
                 <li><a href="#prices" className="hover:text-white transition">{t('nav.prices')}</a></li>
@@ -604,20 +493,20 @@ export default function AlFarsiLawOffice() {
             </div>
 
             <div>
-              <h4 className="text-white font-bold mb-4">{t('footer.quickContact')}</h4>
+              <h4 className="text-gold-400 font-bold mb-4">{t('footer.quickContact')}</h4>
               <ul className="space-y-2 text-sm">
-                <li>📞 <span dir="ltr">0590164400</span> {t('footer.office')}</li>
-                <li>💬 <a href="https://wa.me/966551055959" target="_blank" rel="noopener noreferrer" className="hover:text-white transition"><span dir="ltr">0551055959</span> {t('footer.whatsapp')}</a></li>
-                <li>📧 <a href="mailto:mr.alwzzan@gmail.com" className="hover:text-white transition">mr.alwzzan@gmail.com</a></li>
+                <li className="flex items-center gap-2"><Phone size={14} className="text-gold-400" /><span dir="ltr">0590164400</span> {t('footer.office')}</li>
+                <li className="flex items-center gap-2"><Phone size={14} className="text-gold-400" /><a href="https://wa.me/966551055959" target="_blank" rel="noopener noreferrer" className="hover:text-white transition"><span dir="ltr">0551055959</span> {t('footer.whatsapp')}</a></li>
+                <li className="flex items-center gap-2"><Mail size={14} className="text-gold-400" /><a href="mailto:mr.alwzzan@gmail.com" className="hover:text-white transition">mr.alwzzan@gmail.com</a></li>
                 <li>{t('footer.addr')}</li>
                 <li>{t('footer.hours')}</li>
               </ul>
             </div>
           </div>
 
-          <div className="border-t border-slate-700 pt-8 text-center text-sm">
+          <div className="border-t border-white/15 pt-8 text-center text-sm">
             <p>{t('footer.copyright')}</p>
-            <p className="mt-2">{t('footer.built')}</p>
+            <p className="mt-2 text-brand-200">{t('footer.built')}</p>
           </div>
         </div>
       </footer>
