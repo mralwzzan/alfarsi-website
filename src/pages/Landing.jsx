@@ -179,9 +179,7 @@ export default function AlFarsiLawOffice() {
 
           <div className="hero-enter-card">
             <div className="border border-white/25 p-10 md:p-12 text-center">
-              <BrandMark tone="light" className="h-24 w-auto mx-auto mb-8" />
-              <img src="/brand/wordmark-ar-light.png" alt={t('hero.logoAlt')} className="w-full max-w-sm mx-auto mb-4" />
-              <img src="/brand/wordmark-en-light.png" alt="" aria-hidden="true" className="w-full max-w-[16rem] mx-auto mb-8 opacity-90" />
+              <BrandMark tone="light" className="h-28 w-auto mx-auto mb-8" />
               <span className="gold-rule mx-auto mb-8"></span>
               <h3 className="font-display text-2xl font-bold text-white mb-2">{t('hero.cardTitle')}</h3>
               <p className="text-brand-100 mb-8">{t('hero.cardSubtitle')}</p>
