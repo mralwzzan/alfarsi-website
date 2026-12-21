@@ -31,7 +31,7 @@ function SectionHead({ eyebrow, title, subtitle, light = false, center = true })
 export default function AlFarsiLawOffice() {
   const navigate = useNavigate();
   const { user, isOwner } = useAuth();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -157,8 +157,15 @@ export default function AlFarsiLawOffice() {
         <div className="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
           <div>
             <p className="hero-enter eyebrow text-gold-400 mb-6">{plain(t('hero.badge'))}</p>
-            <h1 className="hero-enter-2 font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-snug">
-              {t('hero.titleBefore')}<span className="text-gold-400">{t('hero.titleName')}</span>{t('hero.titleAfter')}
+            <h1 className="hero-enter-2 mb-8">
+              <span className="sr-only">{t('hero.titleBefore')}{t('hero.titleName')}{t('hero.titleAfter')}</span>
+              {/* العنوان بخط البروفايل (الخط المستخرج من ملف البروفايل) */}
+              <img
+                src={lang === 'ar' ? '/brand/wordmark-ar-light.png' : '/brand/wordmark-en-light.png'}
+                alt=""
+                aria-hidden="true"
+                className="block w-full max-w-md md:max-w-xl"
+              />
             </h1>
             <span className="gold-rule mb-6"></span>
             <p className="hero-enter-3 text-lg md:text-xl text-brand-100 mb-10 leading-relaxed">
