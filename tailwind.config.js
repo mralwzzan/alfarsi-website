@@ -1,23 +1,27 @@
 /** @type {import('tailwindcss').Config} */
+// الهوية مأخوذة من بروفايل المكتب: عنابي #491112، ذهبي #b08d57، كريمي #fcfaf5
 export default {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Tajawal', 'system-ui', 'sans-serif'],
-        display: ['"Aref Ruqaa"', 'Tajawal', 'serif'],
+        sans: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        display: ['Amiri', '"IBM Plex Sans Arabic"', 'serif'],
       },
       colors: {
         brand: {
-          50: '#fbf3f3', 100: '#f3dedf', 200: '#e6bcbe', 300: '#d28f93',
-          400: '#bb5d63', 500: '#a23c43', 600: '#852e34', 700: '#6a2329',
-          800: '#511a1f', 900: '#3a1216',
+          50: '#fbf6f4', 100: '#f3e6e3', 200: '#e2c6c1', 300: '#c99a93',
+          400: '#a3625a', 500: '#5c1a1b', 600: '#491112', 700: '#3d0e0f',
+          800: '#310b0c', 900: '#240809',
         },
         gold: {
-          50: '#fbf7ec', 100: '#f4ebd0', 200: '#e8d39e', 300: '#dcbb6e',
-          400: '#d0a64e', 500: '#c2a160', 600: '#a8884a', 700: '#876b39',
-          800: '#6c552f', 900: '#594729',
+          50: '#faf6ee', 100: '#f6f0e4', 200: '#ebdfc8', 300: '#d9c39c',
+          400: '#c4a676', 500: '#b08d57', 600: '#9a7746', 700: '#7d5f37',
+          800: '#5f482a', 900: '#43331e',
         },
+        cream: '#fcfaf5',
+        sand: '#f6f0e4',
+        ink: '#221c1a',
       },
     },
   },

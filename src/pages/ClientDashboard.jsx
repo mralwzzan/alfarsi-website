@@ -7,6 +7,7 @@ import { useLang } from '../context/LanguageContext';
 import { isPaymentConfigured } from '../lib/payment';
 import PaymentModal from '../components/PaymentModal';
 import LanguageToggle from '../components/LanguageToggle';
+import BrandLogo from '../components/BrandLogo';
 
 const PRICES = { 'احوال شخصية': 300, 'تجارية': 750, 'عامة': 500, 'التوثيق': 750, 'عمالية': 500 };
 
@@ -219,7 +220,7 @@ export default function ClientDashboard() {
       <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center">
-            <img src="/logo.jpeg" alt={t('hero.logoAlt')} className="h-11 w-auto" />
+            <BrandLogo alt={t('hero.logoAlt')} markClass="h-10 w-auto" wordClass="h-8 w-auto" />
           </Link>
           <div className="flex items-center gap-3">
             <LanguageToggle className="border-slate-300 text-slate-600 hover:border-brand-400 hover:text-brand-600" />
